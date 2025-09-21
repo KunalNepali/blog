@@ -1,0 +1,41 @@
+@model IEnumerable<BlogWebsite.Models.BlogPost>
+
+@{
+    ViewData["Title"] = "Blog Posts";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<a class="btn btn-primary mb-3" href="/BlogPosts/Create">Create New Post</a>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var post in Model)
+            {
+                <tr>
+                    <td>
+                        @post.Title
+                        @if (post.CreatedAt.Date == DateTime.Now.Date)
+                        {
+                            <span class="badge bg-success ms-2">New</span>
+                        }
+                    </td>
+                    <td>@post.CreatedAt.ToString("MMMM dd, yyyy HH:mm")</td>
+                    <td>
+                        <a class="btn btn-sm btn-info" href="/BlogPosts/Details/@post.Id">View</a>
+                        <a class="btn btn-sm btn-warning" href="/BlogPosts/Edit/@post.Id">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="/BlogPosts/Delete/@post.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

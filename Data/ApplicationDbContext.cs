@@ -1,0 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using BlogWebsite.Models;
+
+namespace BlogWebsite.Data
+{
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<BlogPost> BlogPosts { get; set; }
+    }
+}

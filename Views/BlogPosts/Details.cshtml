@@ -1,0 +1,20 @@
+@model BlogWebsite.Models.BlogPost
+
+@{
+    ViewData["Title"] = "View Blog Post";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card mt-3">
+    <div class="card-header">
+        <h3>@Model.Title</h3>
+        <small class="text-muted">Posted on @Model.CreatedAt.ToString("MMMM dd, yyyy HH:mm")</small>
+    </div>
+    <div class="card-body">
+        <p>@Model.Content</p>
+        <a class="btn btn-warning" href="/BlogPosts/Edit/@Model.Id">Edit</a>
+        <a class="btn btn-danger" href="/BlogPosts/Delete/@Model.Id">Delete</a>
+        <a class="btn btn-secondary" href="/BlogPosts">Back</a>
+    </div>
+</div>
